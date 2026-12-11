@@ -3,11 +3,6 @@ import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import { ROLES } from "../constants/roles.js";
 
-function stripPassword(_doc, ret) {
-  delete ret.password;
-  return ret;
-}
-
 const userSchema = new mongoose.Schema(
   {
     userId: {
@@ -47,12 +42,10 @@ const userSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-    toJSON: { transform: stripPassword },
-    toObject: { transform: stripPassword },
   },
 );
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
   if (!this.isModified("password")) {
     return;
   }

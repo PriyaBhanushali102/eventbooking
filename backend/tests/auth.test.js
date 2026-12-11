@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import request from "supertest";
-import app from "../app.js";
+import app from "../src/app.js";
 
 beforeAll(async () => {
   await mongoose.connect(process.env.MONGO_URI);
