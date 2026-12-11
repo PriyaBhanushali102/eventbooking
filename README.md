@@ -11,17 +11,3 @@ event-booking-system/
 ├── prompts/        # Raw AI chat history exports
 └── README.md
 ```
-
-## Setup Instructions
-
-### Backend
-*(To be documented as backend setup is completed)*
-
-### Frontend
-*(To be documented as frontend setup is completed)*
-
-## Screenshots
-*(Add application screenshots here)*
-
-## My AI Usage
-*(Mandatory section: document the AI tools used, how they were used, and how AI impacted your workflow.)*
