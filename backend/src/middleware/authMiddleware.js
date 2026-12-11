@@ -1,32 +1,38 @@
-import jwt from 'jsonwebtoken';
-import { ROLES } from '../constants/roles.js';
-import userRepository from '../repositories/userRepository.js';
+import jwt from "jsonwebtoken";
+import User from "../models/User.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import AppError from "../utils/AppError.js";
+import { JWT_SECRET } from "../config/env.config.js";
 
-export async function protect(req, res, next) {
-  const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith('Bearer ')) {
-    return res.status(401).json({ success: false, error: 'Authentication required' });
+export const protect = asyncHandler(async (req, res, next) => {
+  let token;
+
+  if (
+    req.headers.authorization &&
+    req.headers.authorization.startsWith("Bearer ")
+  ) {
+    token = req.headers.authorization.split(" ")[1];
   }
 
-  try {
-    const token = authHeader.slice(7).trim();
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await userRepository.findById(decoded.id);
-
-    if (!user) {
-      return res.status(401).json({ success: false, error: 'User no longer exists' });
-    }
-
-    req.user = user;
-    return next();
-  } catch {
-    return res.status(401).json({ success: false, error: 'Invalid or expired token' });
+  if (!token && req.cookies?.token) {
+    token = req.cookies.token;
   }
-}
 
-export function requireAdmin(req, res, next) {
-  if (req.user?.role !== ROLES.ADMIN) {
-    return res.status(403).json({ success: false, error: 'Admin access required' });
+  if (!token) {
+    throw new AppError("Access denied. No token provided.", 401);
   }
-  return next();
-}
+
+  // Verify JWT
+  const decoded = jwt.verify(token, JWT_SECRET);
+
+  // Find user using userId from token
+  const user = await User.findById(decoded.userId).select("-password");
+
+  if (!user) {
+    throw new AppError("User not found", 401);
+  }
+
+  req.user = user;
+
+  next();
+});

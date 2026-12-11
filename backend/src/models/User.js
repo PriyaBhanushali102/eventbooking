@@ -1,7 +1,7 @@
-import crypto from 'node:crypto';
-import bcrypt from 'bcryptjs';
-import mongoose from 'mongoose';
-import { ROLES } from '../constants/roles.js';
+import crypto from "node:crypto";
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+import { ROLES } from "../constants/roles.js";
 
 function stripPassword(_doc, ret) {
   delete ret.password;
@@ -18,21 +18,20 @@ const userSchema = new mongoose.Schema(
     },
     name: {
       type: String,
-      required: [true, 'Name is required'],
+      required: [true, "Name is required"],
       trim: true,
     },
     email: {
       type: String,
-      required: [true, 'Email is required'],
+      required: [true, "Email is required"],
       unique: true,
       lowercase: true,
       trim: true,
     },
     password: {
       type: String,
-      required: [true, 'Password is required'],
-      minlength: [6, 'Password must be at least 6 characters'],
-      select: false,
+      required: [true, "Password is required"],
+      minlength: [6, "Password must be at least 6 characters"],
     },
     role: {
       type: String,
@@ -42,7 +41,7 @@ const userSchema = new mongoose.Schema(
     bookings: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Booking',
+        ref: "Booking",
       },
     ],
   },
@@ -50,19 +49,19 @@ const userSchema = new mongoose.Schema(
     timestamps: true,
     toJSON: { transform: stripPassword },
     toObject: { transform: stripPassword },
-  }
+  },
 );
 
-userSchema.pre('save', async function hashPasswordBeforeSave(next) {
-  if (!this.isModified('password')) {
-    return next();
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) {
+    return;
   }
+
   this.password = await bcrypt.hash(this.password, 10);
-  return next();
 });
 
-userSchema.methods.comparePassword = function comparePassword(candidatePassword) {
-  return bcrypt.compare(candidatePassword, this.password);
+userSchema.methods.matchPassword = async function (password) {
+  return bcrypt.compare(password, this.password);
 };
 
-export default mongoose.model('User', userSchema);
+export default mongoose.model("User", userSchema);
