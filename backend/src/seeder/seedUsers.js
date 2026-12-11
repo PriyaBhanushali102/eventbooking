@@ -34,13 +34,23 @@ const seedUsers = async () => {
         email: userData.email,
       });
 
-      if (!existingUser) {
+      if (existingUser) {
+        if (userData.email === "admin@test.com") {
+          existingUser.password = userData.password;
+          existingUser.role = "admin";
+
+          await existingUser.save();
+
+          console.log(`Updated Admin: ${userData.email}`);
+        } else {
+          console.log(`Already Exists: ${userData.email}`);
+        }
+      } else {
         await User.create(userData);
         console.log(`Created: ${userData.email}`);
-      } else {
-        console.log(`Already Exists: ${userData.email}`);
       }
     }
+
     console.log("Seeding Completed");
     process.exit(0);
   } catch (error) {
