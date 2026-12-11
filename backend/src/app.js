@@ -1,5 +1,6 @@
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
+import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
@@ -10,4 +11,6 @@ app.get('/api/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
-module.exports = app;
+app.use(errorHandler);
+
+export default app;

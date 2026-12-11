@@ -1,13 +1,14 @@
 {
   "name": "event-booking-backend",
   "version": "1.0.0",
+  "type": "module",
   "description": "RESTful backend API for Event Ticket Booking System",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "jest --runInBand --forceExit",
-    "test:watch": "jest --watchAll --runInBand"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --forceExit",
+    "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watchAll --runInBand"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
