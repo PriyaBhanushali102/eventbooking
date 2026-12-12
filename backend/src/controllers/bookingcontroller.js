@@ -101,3 +101,86 @@ export const addSeats = asyncHandler(async (req, res) => {
     data: event,
   });
 });
+
+export const getMyBookings = asyncHandler(async (req, res) => {
+  const bookings = await Booking.find({
+    user: req.user._id,
+  })
+    .populate("event")
+    .sort({ createdAt: -1 });
+
+  res.status(200).json({
+    success: true,
+    count: bookings.length,
+    data: bookings,
+  });
+});
+
+export const cancelBooking = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+
+  // Validate booking ID
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    throw new AppError("Invalid booking ID", 400);
+  }
+
+  // Find booking
+  const booking = await Booking.findById(id);
+
+  if (!booking) {
+    throw new AppError("Booking not found", 404);
+  }
+
+  // Check booking ownership
+  if (booking.user.toString() !== req.user._id.toString()) {
+    throw new AppError("You are not authorized to cancel this booking", 403);
+  }
+
+  // Check whether booking is already cancelled
+  if (booking.status === "cancelled") {
+    throw new AppError("Booking is already cancelled", 400);
+  }
+
+  // Find associated event
+  const event = await Event.findById(booking.event);
+
+  if (!event) {
+    throw new AppError("Event not found", 404);
+  }
+
+  // Prevent cancellation after event starts
+  if (event.dateTime <= new Date()) {
+    throw new AppError("Cannot cancel booking after event starts", 400);
+  }
+
+  // Update only if booking is still confirmed.
+  // This prevents duplicate cancellation and seat restoration.
+  const cancelledBooking = await Booking.findOneAndUpdate(
+    {
+      _id: id,
+      user: req.user._id,
+      status: "confirmed",
+    },
+    {
+      $set: { status: "cancelled" },
+    },
+    {
+      new: true,
+    },
+  );
+
+  if (!cancelledBooking) {
+    throw new AppError("Booking is already cancelled", 400);
+  }
+
+  // Restore available seats
+  await Event.findByIdAndUpdate(event._id, {
+    $inc: { seatsAvailable: booking.tickets },
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "Booking cancelled successfully",
+    data: cancelledBooking,
+  });
+});
