@@ -19,6 +19,8 @@ const getAllowedFields = (body) =>
     Object.entries(body).filter(([key]) => allowedFields.includes(key)),
   );
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const validateFutureDate = (dateTime) => {
   const date = new Date(dateTime);
 
@@ -83,17 +85,20 @@ export const getEvents = asyncHandler(async (req, res) => {
 export const searchEvents = asyncHandler(async (req, res) => {
   const { name, venue, category, startDate, endDate, minPrice, maxPrice } =
     req.query;
+  const now = new Date();
 
   const query = {
-    dateTime: { $gte: new Date() },
+    dateTime: { $gte: now },
   };
+  let requestedStart;
+  let requestedEnd;
 
   if (name) {
-    query.name = { $regex: name, $options: "i" };
+    query.name = { $regex: escapeRegex(name), $options: "i" };
   }
 
   if (venue) {
-    query.venue = { $regex: venue, $options: "i" };
+    query.venue = { $regex: escapeRegex(venue), $options: "i" };
   }
 
   if (category) {
@@ -107,7 +112,8 @@ export const searchEvents = asyncHandler(async (req, res) => {
       throw new AppError("Invalid start date", 400);
     }
 
-    query.dateTime.$gte = start;
+    requestedStart = start;
+    query.dateTime.$gte = start > now ? start : now;
   }
 
   if (endDate) {
@@ -117,7 +123,19 @@ export const searchEvents = asyncHandler(async (req, res) => {
       throw new AppError("Invalid end date", 400);
     }
 
+    if (/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
+      end.setUTCHours(23, 59, 59, 999);
+    }
+    requestedEnd = end;
     query.dateTime.$lte = end;
+  }
+
+  if (
+    requestedStart &&
+    requestedEnd &&
+    requestedStart > requestedEnd
+  ) {
+    throw new AppError("End date must be on or after start date", 400);
   }
 
   if (minPrice !== undefined || maxPrice !== undefined) {
@@ -125,10 +143,24 @@ export const searchEvents = asyncHandler(async (req, res) => {
 
     if (minPrice !== undefined) {
       query.ticketPrice.$gte = Number(minPrice);
+      if (!Number.isFinite(query.ticketPrice.$gte) || query.ticketPrice.$gte < 0) {
+        throw new AppError("Minimum price must be a non-negative number", 400);
+      }
     }
 
     if (maxPrice !== undefined) {
       query.ticketPrice.$lte = Number(maxPrice);
+      if (!Number.isFinite(query.ticketPrice.$lte) || query.ticketPrice.$lte < 0) {
+        throw new AppError("Maximum price must be a non-negative number", 400);
+      }
+    }
+
+    if (
+      query.ticketPrice.$gte !== undefined &&
+      query.ticketPrice.$lte !== undefined &&
+      query.ticketPrice.$gte > query.ticketPrice.$lte
+    ) {
+      throw new AppError("Minimum price cannot exceed maximum price", 400);
     }
   }
 
