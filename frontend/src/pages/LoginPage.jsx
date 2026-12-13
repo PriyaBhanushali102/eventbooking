@@ -37,7 +37,7 @@ export default function LoginPage() {
           <div aria-hidden="true" className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
           <div aria-hidden="true" className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-fuchsia-500/15 blur-3xl" />
           <Link to="/" className="relative flex w-fit items-center gap-3" aria-label="Distract home">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-sm font-bold text-indigo-700">E</span>
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-sm font-bold text-indigo-700">D</span>
             <span className="text-lg font-bold tracking-tight">Distract</span>
           </Link>
 
@@ -50,7 +50,7 @@ export default function LoginPage() {
               Sign in to book tickets, keep track of your plans, and discover what&apos;s happening next.
             </p>
             <div className="mt-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-400/15 text-sm font-bold text-indigo-200">E</span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-400/15 text-sm font-bold text-indigo-200">D</span>
               <div>
                 <p className="font-semibold">Find your next experience</p>
                 <p className="mt-1 text-sm text-indigo-100/65">From local favourites to big nights out.</p>
@@ -65,7 +65,7 @@ export default function LoginPage() {
           <div className="mx-auto w-full max-w-md">
             <div className="mb-8 md:hidden">
               <Link to="/" className="inline-flex items-center gap-3" aria-label="Distract home">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">E</span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">D</span>
                 <span className="text-lg font-bold tracking-tight text-slate-900">Distract</span>
               </Link>
             </div>

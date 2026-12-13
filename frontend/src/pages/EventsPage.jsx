@@ -5,6 +5,13 @@ import { useAuth } from '../context/AuthContext.jsx';
 import AdminEventForm from '../components/AdminEventForm.jsx';
 
 const categories = ['concert', 'conference', 'sports', 'theatre'];
+const eventDateFormatter = new Intl.DateTimeFormat(undefined, {
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+});
 const emptyFilters = {
   name: '',
   venue: '',
@@ -16,13 +23,7 @@ const emptyFilters = {
 };
 
 function formatDate(value) {
-  return new Intl.DateTimeFormat(undefined, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(value));
+  return eventDateFormatter.format(new Date(value));
 }
 
 export default function EventsPage() {
@@ -35,12 +36,12 @@ export default function EventsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [bookingId, setBookingId] = useState('');
+  const [bookingIds, setBookingIds] = useState(() => new Set());
   const [quantities, setQuantities] = useState({});
   const [now, setNow] = useState(Date.now());
   const [showEventForm, setShowEventForm] = useState(false);
   const [savingEvent, setSavingEvent] = useState(false);
-  const [adminBusyId, setAdminBusyId] = useState('');
+  const [adminBusyIds, setAdminBusyIds] = useState(() => new Set());
   const [seatCounts, setSeatCounts] = useState({});
 
   useEffect(() => {
@@ -70,9 +71,19 @@ export default function EventsPage() {
   }, [appliedFilters]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1_000);
-    return () => window.clearInterval(timer);
-  }, []);
+    const nextStart = events.reduce((nearest, event) => {
+      const eventTime = Date.parse(event.dateTime);
+      return eventTime > now && (nearest === null || eventTime < nearest)
+        ? eventTime
+        : nearest;
+    }, null);
+
+    if (nextStart === null) return undefined;
+
+    const delay = Math.min(Math.max(0, nextStart - Date.now() + 1), 2_147_000_000);
+    const timer = window.setTimeout(() => setNow(Date.now()), delay);
+    return () => window.clearTimeout(timer);
+  }, [events, now]);
 
   const submitFilters = (event) => {
     event.preventDefault();
@@ -107,13 +118,14 @@ export default function EventsPage() {
   };
 
   const bookEvent = async (event) => {
+    if (bookingIds.has(event._id)) return;
     setNotice('');
     setError('');
     if (new Date(event.dateTime).getTime() <= Date.now()) {
       setError('This event has already started and can no longer be booked.');
       return;
     }
-    setBookingId(event._id);
+    setBookingIds((current) => new Set(current).add(event._id));
     const tickets = Number(quantities[event._id] || 1);
 
     try {
@@ -129,7 +141,11 @@ export default function EventsPage() {
     } catch (requestError) {
       setError(getApiError(requestError, 'Unable to book this event.'));
     } finally {
-      setBookingId('');
+      setBookingIds((current) => {
+        const next = new Set(current);
+        next.delete(event._id);
+        return next;
+      });
     }
   };
 
@@ -149,8 +165,9 @@ export default function EventsPage() {
   };
 
   const deleteEvent = async (event) => {
+    if (adminBusyIds.has(event._id)) return;
     if (!window.confirm(`Delete "${event.name}"? This cannot be undone.`)) return;
-    setAdminBusyId(event._id);
+    setAdminBusyIds((current) => new Set(current).add(event._id));
     setError('');
     try {
       await api.delete(`/events/${event._id}`);
@@ -159,17 +176,22 @@ export default function EventsPage() {
     } catch (requestError) {
       setError(getApiError(requestError, 'Unable to delete this event.'));
     } finally {
-      setAdminBusyId('');
+      setAdminBusyIds((current) => {
+        const next = new Set(current);
+        next.delete(event._id);
+        return next;
+      });
     }
   };
 
   const addSeats = async (event) => {
+    if (adminBusyIds.has(event._id)) return;
     const seats = Number(seatCounts[event._id]);
     if (!Number.isInteger(seats) || seats <= 0) {
       setError('Enter a positive whole number of seats to add.');
       return;
     }
-    setAdminBusyId(event._id);
+    setAdminBusyIds((current) => new Set(current).add(event._id));
     setError('');
     try {
       const { data } = await api.post(`/events/${event._id}/add-seats`, { seats });
@@ -179,7 +201,11 @@ export default function EventsPage() {
     } catch (requestError) {
       setError(getApiError(requestError, 'Unable to add seats.'));
     } finally {
-      setAdminBusyId('');
+      setAdminBusyIds((current) => {
+        const next = new Set(current);
+        next.delete(event._id);
+        return next;
+      });
     }
   };
 
@@ -226,7 +252,7 @@ export default function EventsPage() {
               <div className="rounded-[1.5rem] bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-400 p-6">
                 <div className="flex items-start justify-between">
                   <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">Your next plan</span>
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-sm font-bold">E</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-sm font-bold">D</span>
                 </div>
                 <div className="mt-16">
                   <p className="text-sm font-medium text-white/75">A night to remember</p>
@@ -445,7 +471,7 @@ export default function EventsPage() {
             {events.map((event) => {
               const isPast = new Date(event.dateTime).getTime() <= now;
               const quantity = Number(quantities[event._id] || 1);
-              const isBusy = bookingId === event._id;
+              const isBusy = bookingIds.has(event._id);
               const isSoldOut = event.seatsAvailable === 0;
               return (
                 <article key={event._id} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
@@ -553,7 +579,7 @@ export default function EventsPage() {
                             </button>
                             <button
                               type="button"
-                              disabled={adminBusyId === event._id}
+                              disabled={adminBusyIds.has(event._id)}
                               onClick={() => deleteEvent(event)}
                               className="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
                             >
@@ -575,7 +601,7 @@ export default function EventsPage() {
                           />
                           <button
                             type="button"
-                            disabled={adminBusyId === event._id}
+                            disabled={adminBusyIds.has(event._id)}
                             onClick={() => addSeats(event)}
                             className="rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-300 disabled:opacity-50"
                           >

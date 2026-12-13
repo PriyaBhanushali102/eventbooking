@@ -55,9 +55,8 @@ export default function AdminEventEditPage() {
       await api.put(`/events/${eventId}`, eventData);
       navigate('/', { replace: true });
     } catch (requestError) {
-      throw new Error(getApiError(requestError, 'Unable to update this event.'));
-    } finally {
       setSaving(false);
+      throw new Error(getApiError(requestError, 'Unable to update this event.'));
     }
   };
 

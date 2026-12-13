@@ -1,22 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import api, { getApiError } from '../services/api.js';
 
+const bookingDateFormatter = new Intl.DateTimeFormat(undefined, {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+});
+
 function formatDate(value) {
-  return new Intl.DateTimeFormat(undefined, {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(value));
+  return bookingDateFormatter.format(new Date(value));
 }
 
 export default function BookingsPage() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [cancelingId, setCancelingId] = useState('');
+  const [cancelingIds, setCancelingIds] = useState(() => new Set());
   const [now, setNow] = useState(Date.now());
 
   const loadBookings = useCallback(async () => {
@@ -36,22 +38,40 @@ export default function BookingsPage() {
   }, [loadBookings]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1_000);
-    return () => window.clearInterval(timer);
-  }, []);
+    const nextStart = bookings.reduce((nearest, booking) => {
+      if (booking.status !== 'confirmed' || !booking.event?.dateTime) return nearest;
+      const eventTime = Date.parse(booking.event.dateTime);
+      return eventTime > now && (nearest === null || eventTime < nearest)
+        ? eventTime
+        : nearest;
+    }, null);
+
+    if (nextStart === null) return undefined;
+
+    const delay = Math.min(Math.max(0, nextStart - Date.now() + 1), 2_147_000_000);
+    const timer = window.setTimeout(() => setNow(Date.now()), delay);
+    return () => window.clearTimeout(timer);
+  }, [bookings, now]);
 
   const cancelBooking = async (bookingId) => {
+    if (cancelingIds.has(bookingId)) return;
     setError('');
-    setCancelingId(bookingId);
+    setCancelingIds((current) => new Set(current).add(bookingId));
     try {
       const { data } = await api.post(`/bookings/${bookingId}/cancel`);
       setBookings((current) =>
-        current.map((booking) => booking._id === bookingId ? data.data : booking),
+        current.map((booking) => booking._id === bookingId
+          ? { ...booking, ...data.data, event: booking.event }
+          : booking),
       );
     } catch (requestError) {
       setError(getApiError(requestError, 'Unable to cancel this booking.'));
     } finally {
-      setCancelingId('');
+      setCancelingIds((current) => {
+        const next = new Set(current);
+        next.delete(bookingId);
+        return next;
+      });
     }
   };
 
@@ -92,11 +112,11 @@ export default function BookingsPage() {
               {booking.status === 'confirmed' && booking.event?.dateTime && new Date(booking.event.dateTime).getTime() > now && (
                 <button
                   type="button"
-                  disabled={cancelingId === booking._id}
+                  disabled={cancelingIds.has(booking._id)}
                   onClick={() => cancelBooking(booking._id)}
                   className="w-fit rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-wait disabled:opacity-60"
                 >
-                  {cancelingId === booking._id ? 'Canceling...' : 'Cancel booking'}
+                  {cancelingIds.has(booking._id) ? 'Canceling...' : 'Cancel booking'}
                 </button>
               )}
             </article>
