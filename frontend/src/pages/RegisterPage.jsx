@@ -47,36 +47,36 @@ export default function RegisterPage() {
 
   return (
     <section className="relative mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-      <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 md:min-h-[640px] md:grid-cols-2">
-        <aside className="relative hidden overflow-hidden bg-indigo-950 px-10 py-12 text-white md:flex md:flex-col md:justify-between lg:px-14">
+      <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-xl shadow-black/30 md:min-h-[640px] md:grid-cols-2">
+        <aside className="relative hidden overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-800 to-amber-700 px-10 py-12 text-white md:flex md:flex-col md:justify-between lg:px-14">
           <div aria-hidden="true" className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
-          <div aria-hidden="true" className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-fuchsia-500/15 blur-3xl" />
+          <div aria-hidden="true" className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl" />
           <Link to="/" className="relative flex w-fit items-center gap-3" aria-label="Festo home">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-sm font-bold text-indigo-700">F</span>
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-sm font-bold text-indigo-700">F</span>
             <span className="text-lg font-bold tracking-tight">Festo</span>
           </Link>
 
           <div className="relative py-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-300">A calendar full of possibilities</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-200">A calendar full of possibilities</p>
             <h1 className="mt-5 max-w-md text-4xl font-bold leading-tight tracking-tight lg:text-5xl">
               Your next favourite memory starts here.
             </h1>
-            <p className="mt-5 max-w-md leading-7 text-indigo-100/75">
+            <p className="mt-5 max-w-md leading-7 text-amber-100/75">
               Create an account to find events, book tickets, and keep your plans together.
             </p>
             <div className="mt-9 grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                 <p className="text-2xl font-bold text-white">Discover</p>
-                <p className="mt-1 text-sm text-indigo-100/65">Events near you</p>
+                <p className="mt-1 text-sm text-amber-100/65">Events near you</p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                 <p className="text-2xl font-bold text-white">Book</p>
-                <p className="mt-1 text-sm text-indigo-100/65">Your next night out</p>
+                <p className="mt-1 text-sm text-amber-100/65">Your next night out</p>
               </div>
             </div>
           </div>
 
-          <p className="relative text-xs text-indigo-200/60">Good times are on the calendar.</p>
+          <p className="relative text-xs text-amber-100/60">Good times are on the calendar.</p>
         </aside>
 
         <div className="flex items-center px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
@@ -148,7 +148,7 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-3 my-auto h-fit rounded px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="absolute inset-y-0 right-3 my-auto h-fit rounded px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-200 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     {showPassword ? 'Hide' : 'Show'}
                   </button>
@@ -173,7 +173,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="form-submit !mt-6 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
+                className="form-submit !mt-6 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-800/50"
               >
                 {submitting && (
                   <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />

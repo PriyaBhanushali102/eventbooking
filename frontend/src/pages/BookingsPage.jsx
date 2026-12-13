@@ -92,7 +92,7 @@ export default function BookingsPage() {
       ) : (
         <div className="mt-8 space-y-4">
           {bookings.map((booking) => (
-            <article key={booking._id} className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <article key={booking._id} className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-lg font-bold text-slate-900">{booking.event?.name || 'Event unavailable'}</h2>

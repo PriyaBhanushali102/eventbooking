@@ -74,7 +74,7 @@ export default function AdminEventEditPage() {
       </div>
 
       {loading && (
-        <div role="status" className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm">
+        <div role="status" className="mt-6 rounded-2xl border border-slate-200 bg-slate-100 p-6 text-sm text-slate-600 shadow-sm">
           Loading event details...
         </div>
       )}

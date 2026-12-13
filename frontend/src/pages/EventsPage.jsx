@@ -221,40 +221,56 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-indigo-950 text-white">
-        <div aria-hidden="true" className="absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-indigo-500/25 blur-3xl" />
-        <div aria-hidden="true" className="absolute -bottom-48 left-1/4 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/15 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[1.15fr_.85fr] lg:py-24">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-900 to-[#38204d] text-white">
+        <div aria-hidden="true" className="absolute -left-24 -top-24 h-[26rem] w-[26rem] rounded-full bg-[#ff8067]/20 blur-[100px]" />
+        <div aria-hidden="true" className="absolute -right-20 top-8 h-[30rem] w-[30rem] rounded-full bg-[#ffb45e]/20 blur-[110px]" />
+        <div className="relative mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[1.15fr_.85fr] lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-200">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff8067]" />
               Discover something memorable
             </p>
             <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               Make plans worth
-              <span className="block text-indigo-300">looking forward to.</span>
+              <span className="block text-[#ff9b7a]">looking forward to.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-indigo-100/75 sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
               Find live music, local experiences, and the moments you&apos;ll talk about long after.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#events" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-indigo-950 shadow-lg shadow-indigo-950/20 transition hover:-translate-y-0.5 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
+              <a href="#events" className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 font-semibold text-white shadow-lg shadow-indigo-950/35 transition hover:-translate-y-0.5 hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#ff9b7a]/60">
                 Explore events
               </a>
-              <span className="text-sm text-indigo-100/60">Discover / Book / Enjoy</span>
+              <span className="text-sm text-white/65">Discover / Book / Enjoy</span>
             </div>
           </div>
 
-          <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-sm md:block">
-            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-3xl border border-white/10 bg-white/5" />
-            <div className="absolute -bottom-6 -left-7 h-28 w-28 rounded-full border border-indigo-300/20" />
-            <div className="relative rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl shadow-black/20 backdrop-blur">
-              <div className="rounded-[1.5rem] bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-400 p-6">
-                <div className="flex items-start justify-between">
-                  <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">Your next plan</span>
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-sm font-bold">F</span>
+          <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-md md:block">
+            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-3xl border border-white/15 bg-white/5" />
+            <div className="absolute -bottom-6 -left-7 h-28 w-28 rounded-full border border-[#ffb45e]/30" />
+            <div className="relative rounded-[2rem] border border-white/20 bg-white/10 p-3 shadow-2xl shadow-indigo-950/40 backdrop-blur-xl">
+              <div className="relative isolate flex min-h-[340px] flex-col overflow-hidden rounded-[1.5rem] p-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    backgroundImage: 'radial-gradient(circle at 20% 27%, rgba(255, 128, 103, .85), transparent 5%), radial-gradient(circle at 79% 20%, rgba(255, 190, 110, .9), transparent 6%), radial-gradient(ellipse at 55% 43%, rgba(239, 96, 142, .25), transparent 32%), linear-gradient(112deg, transparent 34%, rgba(255, 143, 111, .14) 49%, transparent 62%), linear-gradient(68deg, transparent 32%, rgba(255, 191, 117, .12) 48%, transparent 62%), linear-gradient(155deg, #432451, #17101f 88%)',
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#15101e]/95 via-[#15101e]/15 to-transparent" />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-24 items-end justify-around px-3">
+                  {[38, 52, 43, 61, 47, 56, 40, 58, 45, 54].map((height, index) => (
+                    <span key={index} className="flex w-5 flex-col items-center" style={{ height: `${height}px` }}>
+                      <span className="h-3 w-3 rounded-full bg-[#100a17]" />
+                      <span className="w-full flex-1 rounded-t-full bg-[#100a17]" />
+                    </span>
+                  ))}
                 </div>
-                <div className="mt-16">
+                <div className="relative flex items-start justify-between">
+                  <span className="rounded-full border border-white/15 bg-white/15 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">Your next plan</span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 bg-white/15 text-sm font-bold backdrop-blur">F</span>
+                </div>
+                <div className="relative mt-auto pt-16">
                   <p className="text-sm font-medium text-white/75">A night to remember</p>
                   <p className="mt-1 text-2xl font-bold tracking-tight">Starts with a ticket.</p>
                 </div>
@@ -262,10 +278,15 @@ export default function EventsPage() {
               <div className="flex items-center justify-between gap-4 px-4 py-4">
                 <div>
                   <p className="text-sm font-semibold">Find your crowd</p>
-                  <p className="mt-1 text-xs text-indigo-100/60">Something for every kind of night</p>
+                  <p className="mt-1 text-xs text-white/65">Something for every kind of night</p>
                 </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-xs font-bold text-indigo-700">GO</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-indigo-600 text-xs font-bold text-white">GO</span>
               </div>
+              <span className="absolute -bottom-3 -right-3 grid h-12 w-12 place-items-center rounded-2xl border border-white/25 bg-white/15 shadow-lg backdrop-blur">
+                <svg aria-hidden="true" className="h-6 w-6 text-[#ffd3a0]" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="m12 1.5 2.7 7.8 7.8 2.7-7.8 2.7-2.7 7.8-2.7-7.8-7.8-2.7 7.8-2.7L12 1.5Z" />
+                </svg>
+              </span>
             </div>
           </div>
         </div>
@@ -273,7 +294,7 @@ export default function EventsPage() {
 
       <section id="events" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
         {isAdmin && (
-          <section id="admin-tools" className="mb-12 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-5 shadow-sm sm:p-7">
+          <section id="admin-tools" className="mb-12 rounded-2xl border border-indigo-200 bg-gradient-to-br from-slate-100 to-slate-50 p-5 shadow-sm sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">Event management</p>
@@ -284,7 +305,7 @@ export default function EventsPage() {
                 type="button"
                 onClick={showEventForm ? closeEventForm : openCreateForm}
                 aria-expanded={showEventForm}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-800/50"
               >
                 <span aria-hidden="true" className="text-lg leading-none">{showEventForm ? '-' : '+'}</span>
                 {showEventForm ? 'Close form' : 'Add event'}
@@ -309,13 +330,13 @@ export default function EventsPage() {
               <p className="mt-2 text-sm text-slate-600">Explore what&apos;s happening and find a date worth saving.</p>
             </div>
             {!loading && (
-              <span className="w-fit rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-600">
+              <span className="w-fit rounded-full border border-slate-200 bg-slate-100 px-3.5 py-1.5 text-sm font-medium text-slate-600">
                 {events.length} {events.length === 1 ? 'event' : 'events'}
               </span>
             )}
           </div>
 
-          <form onSubmit={submitFilters} className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <form onSubmit={submitFilters} className="mt-6 rounded-2xl border border-slate-200 bg-slate-100 p-5 shadow-sm sm:p-6">
             <div className="mb-5 flex items-center justify-between gap-4">
               <div>
                 <h3 className="font-semibold text-slate-900">Find your event</h3>
@@ -405,7 +426,7 @@ export default function EventsPage() {
                 </div>
               </label>
               <div className="flex items-end gap-3">
-                <button type="submit" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200">
+                <button type="submit" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-800/50">
                   Search events
                 </button>
                 <button type="button" onClick={resetFilters} className="min-h-12 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-200">
@@ -432,8 +453,8 @@ export default function EventsPage() {
         {loading ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading events">
             {[0, 1, 2].map((item) => (
-              <div key={item} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <div className="h-40 animate-pulse bg-gradient-to-br from-indigo-100 to-violet-100" />
+              <div key={item} className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+                <div className="h-40 animate-pulse bg-gradient-to-br from-indigo-100 to-slate-200" />
                 <div className="space-y-3 p-5">
                   <div className="h-3 w-24 animate-pulse rounded bg-slate-100" />
                   <div className="h-6 w-3/4 animate-pulse rounded bg-slate-100" />
@@ -444,7 +465,7 @@ export default function EventsPage() {
             ))}
           </div>
         ) : events.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm sm:py-20">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-100 px-6 py-16 text-center shadow-sm sm:py-20">
             <span aria-hidden="true" className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-indigo-50 text-2xl text-indigo-600">
               {Object.values(appliedFilters).some(Boolean) ? 'FILTER' : 'EVENT'}
             </span>
@@ -460,7 +481,7 @@ export default function EventsPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-6 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
+                className="mt-6 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-800/50"
               >
                 Clear filters
               </button>
@@ -474,11 +495,11 @@ export default function EventsPage() {
               const isBusy = bookingIds.has(event._id);
               const isSoldOut = event.seatsAvailable === 0;
               return (
-                <article key={event._id} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
-                  <div className="relative flex h-44 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-600 to-fuchsia-500 p-5 text-white">
+                <article key={event._id} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-400 hover:shadow-xl hover:shadow-indigo-950/10">
+                  <div className="relative flex h-44 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#3b164c] via-[#762d78] to-[#bd4d89] p-5 text-white">
                     <div aria-hidden="true" className="absolute -right-8 -top-10 h-40 w-40 rounded-full border-[24px] border-white/10 transition-transform duration-300 group-hover:scale-110" />
                     <div className="relative flex items-center justify-between gap-3">
-                      <span className="rounded-full border border-white/20 bg-black/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur">
+                      <span className="rounded-full border border-white/20 bg-indigo-950/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur">
                         {event.eventCode}
                       </span>
                       {isSoldOut ? (
@@ -497,8 +518,8 @@ export default function EventsPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <p className="text-sm font-semibold text-indigo-700">{formatDate(event.dateTime)}</p>
-                    <h3 className="mt-2 text-xl font-bold leading-snug text-slate-950 transition group-hover:text-indigo-800">
+                    <p className="text-sm font-semibold text-indigo-800">{formatDate(event.dateTime)}</p>
+                    <h3 className="mt-2 text-xl font-bold leading-snug text-slate-950 transition group-hover:text-indigo-900">
                       {event.name}
                     </h3>
                     <p className="mt-1 text-sm text-slate-600">{event.artist}</p>
@@ -518,7 +539,7 @@ export default function EventsPage() {
                         <div className="mt-4 flex items-center justify-between gap-3">
                           {token ? (
                             <>
-                              <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
+                              <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
                                 <button
                                   type="button"
                                   aria-label={`Decrease tickets for ${event.name}`}
@@ -527,7 +548,7 @@ export default function EventsPage() {
                                     ...current,
                                     [event._id]: Math.max(1, Number(current[event._id] || 1) - 1),
                                   }))}
-                                  className="grid h-9 w-9 place-items-center rounded-lg text-lg font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-300"
+                                  className="grid h-9 w-9 place-items-center rounded-lg text-lg font-semibold text-slate-700 transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 disabled:cursor-not-allowed disabled:text-slate-400"
                                 >
                                   -
                                 </button>
@@ -542,7 +563,7 @@ export default function EventsPage() {
                                     ...current,
                                     [event._id]: Math.min(event.seatsAvailable, Number(current[event._id] || 1) + 1),
                                   }))}
-                                  className="grid h-9 w-9 place-items-center rounded-lg text-lg font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-300"
+                                  className="grid h-9 w-9 place-items-center rounded-lg text-lg font-semibold text-slate-700 transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 disabled:cursor-not-allowed disabled:text-slate-400"
                                 >
                                   +
                                 </button>
@@ -551,13 +572,13 @@ export default function EventsPage() {
                                 type="button"
                                 disabled={isSoldOut || isPast || isBusy || quantity > event.seatsAvailable}
                                 onClick={() => bookEvent(event)}
-                                className="inline-flex h-11 min-w-24 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+                                className="inline-flex h-11 min-w-24 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-800/50 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
                               >
                                 {isBusy ? 'Booking...' : isPast ? 'Started' : isSoldOut ? 'Sold out' : 'Book'}
                               </button>
                             </>
                           ) : (
-                            <Link to="/login" className="inline-flex h-11 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200">
+                            <Link to="/login" className="inline-flex h-11 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-800/50">
                               Sign in to book
                             </Link>
                           )}
@@ -566,14 +587,14 @@ export default function EventsPage() {
                     </div>
 
                     {isAdmin && (
-                      <div className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-4">
+                      <div className="mt-5 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4">
                         <div className="flex items-center justify-between gap-3">
                           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-indigo-800">Manage event</p>
                           <div className="flex gap-2">
                             <button
                               type="button"
                               onClick={() => openEditForm(event)}
-                              className="rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                              className="rounded-lg border border-indigo-300 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700"
                             >
                               Edit
                             </button>
@@ -581,7 +602,7 @@ export default function EventsPage() {
                               type="button"
                               disabled={adminBusyIds.has(event._id)}
                               onClick={() => deleteEvent(event)}
-                              className="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
+                              className="rounded-lg border border-rose-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
                             >
                               Delete
                             </button>
@@ -597,13 +618,13 @@ export default function EventsPage() {
                             value={seatCounts[event._id] ?? ''}
                             onChange={(changeEvent) => setSeatCounts((current) => ({ ...current, [event._id]: changeEvent.target.value }))}
                             placeholder="Seats to add"
-                            className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                            className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-100 px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-700/40"
                           />
                           <button
                             type="button"
                             disabled={adminBusyIds.has(event._id)}
                             onClick={() => addSeats(event)}
-                            className="rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-300 disabled:opacity-50"
+                            className="rounded-lg bg-indigo-950 px-3 text-xs font-semibold text-amber-300 transition hover:bg-indigo-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-700 disabled:opacity-50"
                           >
                             Add seats
                           </button>
