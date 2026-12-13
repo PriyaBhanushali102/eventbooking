@@ -252,7 +252,7 @@ export default function EventsPage() {
               <div className="rounded-[1.5rem] bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-400 p-6">
                 <div className="flex items-start justify-between">
                   <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">Your next plan</span>
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-sm font-bold">D</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-sm font-bold">F</span>
                 </div>
                 <div className="mt-16">
                   <p className="text-sm font-medium text-white/75">A night to remember</p>

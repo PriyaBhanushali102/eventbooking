@@ -36,9 +36,9 @@ export default function LoginPage() {
         <aside className="relative hidden overflow-hidden bg-indigo-950 px-10 py-12 text-white md:flex md:flex-col md:justify-between lg:px-14">
           <div aria-hidden="true" className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
           <div aria-hidden="true" className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-fuchsia-500/15 blur-3xl" />
-          <Link to="/" className="relative flex w-fit items-center gap-3" aria-label="Distract home">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-sm font-bold text-indigo-700">D</span>
-            <span className="text-lg font-bold tracking-tight">Distract</span>
+          <Link to="/" className="relative flex w-fit items-center gap-3" aria-label="Festo home">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-sm font-bold text-indigo-700">F</span>
+            <span className="text-lg font-bold tracking-tight">Festo</span>
           </Link>
 
           <div className="relative py-12">
@@ -64,14 +64,14 @@ export default function LoginPage() {
         <div className="flex items-center px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
           <div className="mx-auto w-full max-w-md">
             <div className="mb-8 md:hidden">
-              <Link to="/" className="inline-flex items-center gap-3" aria-label="Distract home">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">D</span>
-                <span className="text-lg font-bold tracking-tight text-slate-900">Distract</span>
+              <Link to="/" className="inline-flex items-center gap-3" aria-label="Festo home">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">F</span>
+                <span className="text-lg font-bold tracking-tight text-slate-900">Festo</span>
               </Link>
             </div>
 
             <p className="text-sm font-semibold text-indigo-600">Welcome back</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Sign in to Distract</h2>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Sign in to Festo</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">Use your account details to continue to your events.</p>
 
             {error && (
@@ -134,7 +134,7 @@ export default function LoginPage() {
             </form>
 
             <p className="mt-7 text-center text-sm text-slate-600">
-              New to Distract?{' '}
+              New to Festo?{' '}
               <Link to="/register" className="font-semibold text-indigo-700 hover:text-indigo-800">
                 Create an account
               </Link>

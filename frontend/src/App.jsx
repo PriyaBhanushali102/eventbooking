@@ -26,11 +26,14 @@ function SiteLayout() {
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link to="/" className="flex items-center gap-3" aria-label="Distract home">
+          <Link to="/" className="flex items-center gap-3" aria-label="Festo home">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">
-              D
+              F
             </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">Distract</span>
+            <span className="flex flex-col">
+              <span className="text-lg font-bold leading-tight tracking-tight text-slate-900">Festo</span>
+              <span className="hidden text-xs text-slate-500 sm:block">Every celebration, one destination.</span>
+            </span>
           </Link>
 
           <div className="flex items-center gap-5 text-sm font-medium">
@@ -100,7 +103,7 @@ function SiteLayout() {
       </main>
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-6 text-sm text-slate-500 sm:px-8">
-          Find your next great experience.
+          Every celebration, one destination.
         </div>
       </footer>
     </div>
