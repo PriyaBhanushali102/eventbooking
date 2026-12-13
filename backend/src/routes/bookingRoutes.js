@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getMyBookings,
   cancelBooking,
-} from "../controllers/bookingController.js";
+} from "../controllers/bookingcontroller.js";
 
 import { protect } from "../middleware/authMiddleware.js";
 

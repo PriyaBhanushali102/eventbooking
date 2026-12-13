@@ -57,6 +57,8 @@ frontend/
   vite.config.js    Development server and API proxy
 docs/
   screenshots/      Application screenshots
+prompts/
+  project-prompt-history.md  Curated summary of project prompts
 ```
 
 ## Run locally
@@ -201,13 +203,22 @@ The frontend production build also completed successfully with `npm run build` f
 
 ## My AI Usage
 
-I used AI assistance while developing Festo to explore UI improvements, investigate authentication and booking issues, and review implementation ideas for event management and seat availability. I also used it to help organize this README.
+### AI tool used
 
-Example prompts included:
+I used **GitHub Copilot in Visual Studio Code** (the Copilot SDK assistant) while building and documenting Festo. I did not use ChatGPT, Gemini, or other AI tools for the work described here.
 
-- "Find why the login request returns a 400 response."
-- "Use an atomic conditional update so concurrent bookings cannot oversell seats."
-- "Improve the Festo interface and use a pink-purple theme without blue."
-- "Create a detailed README with setup steps, screenshots, and test results."
+### How I used it
 
-I reviewed and adapted suggestions against the project source and ran the available build and test commands. AI suggestions were treated as assistance, not as a substitute for checking the implementation and reporting test failures accurately.
+I used Copilot as a coding and documentation assistant to:
+
+- Investigate login errors and review authentication-related code.
+- Plan and implement safer seat reservation logic for concurrent event bookings.
+- Improve the event, login, registration, and admin user interfaces, including the Festo visual theme and homepage hero.
+- Review frontend performance and suggest focused checks for the booking and event flows.
+- Clarify local setup instructions, summarize test results, and draft this README.
+
+Example prompts included asking why a login request returned HTTP 400, how to prevent concurrent bookings from overselling seats, and how to make the interface feel more polished without using blue.
+
+### Reflection
+
+Copilot helped me move faster when exploring unfamiliar code, comparing implementation options, and improving the interface. It was most useful as an interactive assistant: I could provide project context, inspect the suggested changes, and refine them to fit the existing app. Its suggestions still needed careful review; they were not always fully accurate or ready to use. I checked changes against the source, visually reviewed the frontend, and ran the available build and backend tests. The test report above records the failures found during that run rather than treating AI-generated suggestions as verified.
