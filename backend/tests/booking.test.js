@@ -153,6 +153,44 @@ describe("POST /api/events/:id/book", () => {
     expect(res.statusCode).toBe(400);
   });
 
+  it("should prevent concurrent bookings from overselling the last seat", async () => {
+    await Event.updateOne({ _id: event._id }, { $set: { seatsAvailable: 1 } });
+
+    const responses = await Promise.all([
+      request(app)
+        .post(`/api/events/${event._id}/book`)
+        .set("Authorization", `Bearer ${userToken}`)
+        .send({ tickets: 1 }),
+      request(app)
+        .post(`/api/events/${event._id}/book`)
+        .set("Authorization", `Bearer ${otherUserToken}`)
+        .send({ tickets: 1 }),
+    ]);
+
+    expect(responses.map((response) => response.statusCode).sort()).toEqual([
+      201, 400,
+    ]);
+
+    const updatedEvent = await Event.findById(event._id);
+    expect(updatedEvent.seatsAvailable).toBe(0);
+    expect(await Booking.countDocuments({ event: event._id })).toBe(4);
+  });
+
+  it("should reject booking when the event has already started", async () => {
+    await Event.updateOne(
+      { _id: event._id },
+      { $set: { dateTime: new Date(Date.now() - 60 * 1000) } },
+    );
+
+    const res = await request(app)
+      .post(`/api/events/${event._id}/book`)
+      .set("Authorization", `Bearer ${userToken}`)
+      .send({ tickets: 1 });
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.message).toBe("Cannot book a past event");
+  });
+
   it("should return 404 for an unavailable event", async () => {
     const invalidId = new mongoose.Types.ObjectId();
 

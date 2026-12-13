@@ -24,6 +24,17 @@ const errorHandler = (err, req, res, next) => {
     message = "Token expired. Please log in again.";
   }
 
+  if (err.code === 11000) {
+    statusCode = 409;
+
+    const duplicateField = Object.keys(err.keyPattern || {})[0];
+
+    message =
+      duplicateField === "eventCode"
+        ? "Event code already exists"
+        : `${duplicateField || "Field"} already exists`;
+  }
+
   res.status(statusCode).json({
     success: false,
     message,

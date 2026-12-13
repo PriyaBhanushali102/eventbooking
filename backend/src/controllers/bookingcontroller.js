@@ -17,20 +17,11 @@ export const bookEvent = asyncHandler(async (req, res) => {
     throw new AppError("Invalid event ID", 400);
   }
 
-  const event = await Event.findById(req.params.id);
-
-  if (!event) {
-    throw new AppError("Event not found", 404);
-  }
-
-  if (event.dateTime <= new Date()) {
-    throw new AppError("Cannot book a past event", 400);
-  }
-
-  // Atomically reserve available seats to prevent overselling.
+  const now = new Date();
   const updatedEvent = await Event.findOneAndUpdate(
     {
-      _id: event._id,
+      _id: req.params.id,
+      dateTime: { $gt: now },
       seatsAvailable: { $gte: tickets },
     },
     {
@@ -40,7 +31,23 @@ export const bookEvent = asyncHandler(async (req, res) => {
   );
 
   if (!updatedEvent) {
-    throw new AppError("Not enough seats available", 400);
+    const event = await Event.findById(req.params.id).select(
+      "dateTime seatsAvailable",
+    );
+
+    if (!event) {
+      throw new AppError("Event not found", 404);
+    }
+
+    if (event.dateTime <= new Date()) {
+      throw new AppError("Cannot book a past event", 400);
+    }
+
+    if (event.seatsAvailable < tickets) {
+      throw new AppError("Not enough seats available", 400);
+    }
+
+    throw new AppError("Event availability changed. Please try again.", 409);
   }
 
   try {
