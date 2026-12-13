@@ -8,7 +8,7 @@ import {
   deleteEvent,
 } from "../controllers/eventController.js";
 
-import { bookEvent, addSeats } from "../controllers/bookingcontroller.js";
+import { bookEvent, addSeats } from "../controllers/bookingController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
 import { adminOnly } from "../middleware/adminMiddleware.js";

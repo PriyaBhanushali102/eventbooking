@@ -10,7 +10,11 @@ import bookingRoutes from "./routes/bookingRoutes.js";
 
 const app = express();
 
-const allowedOrigins = ["http://localhost:5174", "http://localhost:5173"];
+const allowedOrigins = [
+  "http://localhost:5174",
+  "http://localhost:5173",
+  process.env.CORS_ORIGIN,
+];
 
 const corsOptions = {
   origin: function (origin, callback) {
