@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import api, { getApiError } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import AdminEventForm from '../components/AdminEventForm.jsx';
@@ -27,6 +27,7 @@ function formatDate(value) {
 
 export default function EventsPage() {
   const { token, user } = useAuth();
+  const navigate = useNavigate();
   const isAdmin = user?.role === 'admin';
   const [events, setEvents] = useState([]);
   const [filters, setFilters] = useState(emptyFilters);
@@ -38,7 +39,6 @@ export default function EventsPage() {
   const [quantities, setQuantities] = useState({});
   const [now, setNow] = useState(Date.now());
   const [showEventForm, setShowEventForm] = useState(false);
-  const [editingEvent, setEditingEvent] = useState(null);
   const [savingEvent, setSavingEvent] = useState(false);
   const [adminBusyId, setAdminBusyId] = useState('');
   const [seatCounts, setSeatCounts] = useState({});
@@ -137,15 +137,9 @@ export default function EventsPage() {
     setSavingEvent(true);
     setError('');
     try {
-      if (editingEvent) {
-        await api.put(`/events/${editingEvent._id}`, eventData);
-        setNotice('Event updated successfully.');
-      } else {
-        await api.post('/events', eventData);
-        setNotice('Event created successfully.');
-      }
+      await api.post('/events', eventData);
+      setNotice('Event created successfully.');
       setShowEventForm(false);
-      setEditingEvent(null);
       setAppliedFilters((current) => ({ ...current }));
     } catch (requestError) {
       throw new Error(getApiError(requestError, 'Unable to save this event.'));
@@ -189,65 +183,90 @@ export default function EventsPage() {
     }
   };
 
-  const openCreateForm = () => {
-    setEditingEvent(null);
-    setShowEventForm(true);
-  };
-
   const openEditForm = (event) => {
-    setEditingEvent(event);
-    setShowEventForm(true);
+    navigate(`/admin/events/${event._id}/edit`, { state: { event } });
   };
 
   const closeEventForm = () => {
-    setEditingEvent(null);
     setShowEventForm(false);
   };
 
+  const openCreateForm = () => setShowEventForm(true);
+
   return (
     <>
-      <section className="bg-indigo-950 text-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-indigo-300">
-            Make a night of it
-          </p>
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <div>
-              <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-                Good times are
-                <span className="text-indigo-300"> on the calendar.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-8 text-indigo-100/80">
-                Discover live music, local experiences, and the moments you&apos;ll talk about later.
-              </p>
+      <section className="relative isolate overflow-hidden bg-indigo-950 text-white">
+        <div aria-hidden="true" className="absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-indigo-500/25 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-48 left-1/4 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/15 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[1.15fr_.85fr] lg:py-24">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-200">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Discover something memorable
+            </p>
+            <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              Make plans worth
+              <span className="block text-indigo-300">looking forward to.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-indigo-100/75 sm:text-lg sm:leading-8">
+              Find live music, local experiences, and the moments you&apos;ll talk about long after.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#events" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-indigo-950 shadow-lg shadow-indigo-950/20 transition hover:-translate-y-0.5 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
+                Explore events
+              </a>
+              <span className="text-sm text-indigo-100/60">Discover / Book / Enjoy</span>
             </div>
-            <a href="#events" className="w-fit rounded-lg bg-white px-5 py-3 font-semibold text-indigo-950 transition hover:bg-indigo-100">
-              Explore events
-            </a>
+          </div>
+
+          <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-sm md:block">
+            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-3xl border border-white/10 bg-white/5" />
+            <div className="absolute -bottom-6 -left-7 h-28 w-28 rounded-full border border-indigo-300/20" />
+            <div className="relative rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl shadow-black/20 backdrop-blur">
+              <div className="rounded-[1.5rem] bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-400 p-6">
+                <div className="flex items-start justify-between">
+                  <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">Your next plan</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-sm font-bold">E</span>
+                </div>
+                <div className="mt-16">
+                  <p className="text-sm font-medium text-white/75">A night to remember</p>
+                  <p className="mt-1 text-2xl font-bold tracking-tight">Starts with a ticket.</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 px-4 py-4">
+                <div>
+                  <p className="text-sm font-semibold">Find your crowd</p>
+                  <p className="mt-1 text-xs text-indigo-100/60">Something for every kind of night</p>
+                </div>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-xs font-bold text-indigo-700">GO</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="events" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
         {isAdmin && (
-          <section id="admin-tools" className="mb-12 rounded-2xl border border-indigo-200 bg-indigo-50 p-5 sm:p-7">
+          <section id="admin-tools" className="mb-12 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-5 shadow-sm sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">Admin tools</p>
-                <h2 className="mt-1 text-xl font-bold text-slate-900">Manage events</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">Event management</p>
+                <h2 className="mt-1 text-xl font-bold text-slate-950">Admin tools</h2>
+                <p className="mt-1 text-sm text-slate-600">Create events and manage the lineup.</p>
               </div>
               <button
                 type="button"
                 onClick={showEventForm ? closeEventForm : openCreateForm}
-                className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                aria-expanded={showEventForm}
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
               >
-                {showEventForm && !editingEvent ? 'Close form' : 'Add event'}
+                <span aria-hidden="true" className="text-lg leading-none">{showEventForm ? '-' : '+'}</span>
+                {showEventForm ? 'Close form' : 'Add event'}
               </button>
             </div>
             {showEventForm && (
               <AdminEventForm
-                key={editingEvent?._id || 'new-event'}
-                event={editingEvent}
+                key="new-event"
                 onSave={saveEvent}
                 onCancel={closeEventForm}
                 saving={savingEvent}
@@ -257,62 +276,169 @@ export default function EventsPage() {
         )}
 
         <div className="mb-8">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">The lineup</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Upcoming events</h2>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">The lineup</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Upcoming events</h2>
+              <p className="mt-2 text-sm text-slate-600">Explore what&apos;s happening and find a date worth saving.</p>
+            </div>
+            {!loading && (
+              <span className="w-fit rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-600">
+                {events.length} {events.length === 1 ? 'event' : 'events'}
+              </span>
+            )}
           </div>
-          <form onSubmit={submitFilters} className="mt-5 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="form-label">
-              Event name
-              <input className="form-input" value={filters.name} onChange={setFilter('name')} placeholder="Search by name" />
-            </label>
-            <label className="form-label">
-              Venue
-              <input className="form-input" value={filters.venue} onChange={setFilter('venue')} placeholder="Search by venue" />
-            </label>
-            <label className="form-label">
-              Category
-              <select className="form-input" value={filters.category} onChange={setFilter('category')}>
-                <option value="">All categories</option>
-                {categories.map((category) => <option key={category} value={category}>{category}</option>)}
-              </select>
-            </label>
-            <label className="form-label">
-              From date
-              <input className="form-input" type="date" value={filters.startDate} onChange={setFilter('startDate')} />
-            </label>
-            <label className="form-label">
-              To date
-              <input className="form-input" type="date" min={filters.startDate || undefined} value={filters.endDate} onChange={setFilter('endDate')} />
-            </label>
-            <label className="form-label">
-              Minimum price
-              <input className="form-input" type="number" min="0" step="0.01" value={filters.minPrice} onChange={setFilter('minPrice')} />
-            </label>
-            <label className="form-label">
-              Maximum price
-              <input className="form-input" type="number" min="0" step="0.01" value={filters.maxPrice} onChange={setFilter('maxPrice')} />
-            </label>
-            <div className="flex items-end gap-3">
-              <button type="submit" className="rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700">Search</button>
-              <button type="button" onClick={resetFilters} className="rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</button>
+
+          <form onSubmit={submitFilters} className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-slate-900">Find your event</h3>
+                <p className="mt-1 text-xs text-slate-500">Narrow the lineup by name, place, date, or price.</p>
+              </div>
+              {Object.values(appliedFilters).some(Boolean) && (
+                <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">Filters applied</span>
+              )}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <label htmlFor="event-filter-name" className="form-label">
+                Event name
+                <input
+                  id="event-filter-name"
+                  className="form-input"
+                  value={filters.name}
+                  onChange={setFilter('name')}
+                  placeholder="Try 'concert'"
+                />
+              </label>
+              <label htmlFor="event-filter-venue" className="form-label">
+                Venue
+                <input
+                  id="event-filter-venue"
+                  className="form-input"
+                  value={filters.venue}
+                  onChange={setFilter('venue')}
+                  placeholder="City or venue"
+                />
+              </label>
+              <label htmlFor="event-filter-category" className="form-label">
+                Category
+                <select id="event-filter-category" className="form-input" value={filters.category} onChange={setFilter('category')}>
+                  <option value="">All categories</option>
+                  {categories.map((category) => (
+                    <option key={category} value={category}>
+                      {category.charAt(0).toUpperCase() + category.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label htmlFor="event-filter-from" className="form-label">
+                From
+                <input id="event-filter-from" className="form-input" type="date" value={filters.startDate} onChange={setFilter('startDate')} />
+              </label>
+              <label htmlFor="event-filter-to" className="form-label">
+                To
+                <input
+                  id="event-filter-to"
+                  className="form-input"
+                  type="date"
+                  min={filters.startDate || undefined}
+                  value={filters.endDate}
+                  onChange={setFilter('endDate')}
+                />
+              </label>
+              <label htmlFor="event-filter-min-price" className="form-label">
+                Min price
+                <div className="relative">
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-slate-500">$</span>
+                  <input
+                    id="event-filter-min-price"
+                    className="form-input pl-8"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Any"
+                    value={filters.minPrice}
+                    onChange={setFilter('minPrice')}
+                  />
+                </div>
+              </label>
+              <label htmlFor="event-filter-max-price" className="form-label">
+                Max price
+                <div className="relative">
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-slate-500">$</span>
+                  <input
+                    id="event-filter-max-price"
+                    className="form-input pl-8"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Any"
+                    value={filters.maxPrice}
+                    onChange={setFilter('maxPrice')}
+                  />
+                </div>
+              </label>
+              <div className="flex items-end gap-3">
+                <button type="submit" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200">
+                  Search events
+                </button>
+                <button type="button" onClick={resetFilters} className="min-h-12 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-200">
+                  Reset
+                </button>
+              </div>
             </div>
           </form>
         </div>
 
-        {notice && <p role="status" className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>}
-        {error && <p role="alert" className="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</p>}
+        {notice && (
+          <div role="status" className="mb-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            <span aria-hidden="true" className="mt-0.5 font-bold">OK</span>
+            <p>{notice}</p>
+          </div>
+        )}
+        {error && (
+          <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+            <span aria-hidden="true" className="mt-0.5 font-bold">!</span>
+            <p>{error}</p>
+          </div>
+        )}
 
         {loading ? (
-          <p className="py-16 text-center text-slate-500">Loading upcoming events...</p>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading events">
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div className="h-40 animate-pulse bg-gradient-to-br from-indigo-100 to-violet-100" />
+                <div className="space-y-3 p-5">
+                  <div className="h-3 w-24 animate-pulse rounded bg-slate-100" />
+                  <div className="h-6 w-3/4 animate-pulse rounded bg-slate-100" />
+                  <div className="h-4 w-1/2 animate-pulse rounded bg-slate-100" />
+                  <div className="mt-6 h-10 animate-pulse rounded-lg bg-slate-100" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : events.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 px-6 py-16 text-center">
-            <h3 className="text-lg font-semibold text-slate-900">
-              {Object.values(appliedFilters).some(Boolean) ? 'No events match those filters' : 'The calendar is quiet for now'}
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm sm:py-20">
+            <span aria-hidden="true" className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-indigo-50 text-2xl text-indigo-600">
+              {Object.values(appliedFilters).some(Boolean) ? 'FILTER' : 'EVENT'}
+            </span>
+            <h3 className="mt-5 text-xl font-bold text-slate-900">
+              {Object.values(appliedFilters).some(Boolean) ? 'No events match those filters' : 'Nothing on the calendar just yet'}
             </h3>
-            <p className="mt-2 text-sm text-slate-500">
-              {Object.values(appliedFilters).some(Boolean) ? 'Adjust your search or reset the filters.' : 'Check back soon for new experiences.'}
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
+              {Object.values(appliedFilters).some(Boolean)
+                ? 'Try widening your date or price range, or clear the filters to see all upcoming events.'
+                : "We're getting the next experiences ready. Check back soon to see what's coming up."}
             </p>
+            {Object.values(appliedFilters).some(Boolean) && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-6 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
+              >
+                Clear filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -320,89 +446,146 @@ export default function EventsPage() {
               const isPast = new Date(event.dateTime).getTime() <= now;
               const quantity = Number(quantities[event._id] || 1);
               const isBusy = bookingId === event._id;
+              const isSoldOut = event.seatsAvailable === 0;
               return (
-              <article key={event._id} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex h-36 items-end bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 p-5">
-                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur">
-                    {event.category}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{event.eventCode}</p>
-                  <p className="text-sm font-medium text-indigo-600">{formatDate(event.dateTime)}</p>
-                  <h3 className="mt-2 text-xl font-bold text-slate-900">{event.name}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{event.artist}</p>
-                  <p className="mt-4 text-sm text-slate-500">{event.venue}</p>
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                    <div>
-                      <p className="text-lg font-bold text-slate-900">${Number(event.ticketPrice).toFixed(2)}</p>
-                      <p className="text-xs text-slate-500">{event.seatsAvailable} seats left</p>
+                <article key={event._id} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
+                  <div className="relative flex h-44 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-600 to-fuchsia-500 p-5 text-white">
+                    <div aria-hidden="true" className="absolute -right-8 -top-10 h-40 w-40 rounded-full border-[24px] border-white/10 transition-transform duration-300 group-hover:scale-110" />
+                    <div className="relative flex items-center justify-between gap-3">
+                      <span className="rounded-full border border-white/20 bg-black/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur">
+                        {event.eventCode}
+                      </span>
+                      {isSoldOut ? (
+                        <span className="rounded-full bg-slate-950/25 px-3 py-1.5 text-xs font-semibold backdrop-blur">Sold out</span>
+                      ) : (
+                        <span className="rounded-full bg-emerald-400/20 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+                          {event.seatsAvailable} left
+                        </span>
+                      )}
                     </div>
-                    {token ? (
-                      <div className="flex items-center gap-2">
-                        <label className="sr-only" htmlFor={`quantity-${event._id}`}>Ticket quantity</label>
-                        <input
-                          id={`quantity-${event._id}`}
-                          aria-label={`Ticket quantity for ${event.name}`}
-                          type="number"
-                          min="1"
-                          max={event.seatsAvailable}
-                          value={quantities[event._id] ?? 1}
-                          onChange={(changeEvent) => {
-                            const nextQuantity = Math.min(
-                              event.seatsAvailable,
-                              Math.max(1, Number(changeEvent.target.value) || 1),
-                            );
-                            setQuantities((current) => ({ ...current, [event._id]: nextQuantity }));
-                          }}
-                          disabled={!event.seatsAvailable || isPast || isBusy}
-                          className="w-16 rounded-lg border border-slate-300 px-2 py-2.5 text-center text-sm disabled:bg-slate-100"
-                        />
-                        <button
-                          type="button"
-                          disabled={!event.seatsAvailable || isPast || isBusy || quantity > event.seatsAvailable}
-                          onClick={() => bookEvent(event)}
-                          className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-                        >
-                          {isBusy ? 'Booking...' : isPast ? 'Event started' : event.seatsAvailable ? 'Book' : 'Sold out'}
-                        </button>
+                    <div className="relative">
+                      <span className="inline-flex rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold capitalize backdrop-blur">
+                        {event.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-sm font-semibold text-indigo-700">{formatDate(event.dateTime)}</p>
+                    <h3 className="mt-2 text-xl font-bold leading-snug text-slate-950 transition group-hover:text-indigo-800">
+                      {event.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">{event.artist}</p>
+                    <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
+                      <span className="sr-only">Venue: </span>
+                      {event.venue}
+                    </p>
+
+                    <div className="mt-auto border-t border-slate-100 pt-5">
+                      <div>
+                        <div>
+                          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Ticket price</p>
+                          <p className="mt-1 text-xl font-bold tracking-tight text-slate-950">
+                            ${Number(event.ticketPrice).toFixed(2)}
+                          </p>
+                        </div>
+                        <div className="mt-4 flex items-center justify-between gap-3">
+                          {token ? (
+                            <>
+                              <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
+                                <button
+                                  type="button"
+                                  aria-label={`Decrease tickets for ${event.name}`}
+                                  disabled={isSoldOut || isPast || isBusy || quantity <= 1}
+                                  onClick={() => setQuantities((current) => ({
+                                    ...current,
+                                    [event._id]: Math.max(1, Number(current[event._id] || 1) - 1),
+                                  }))}
+                                  className="grid h-9 w-9 place-items-center rounded-lg text-lg font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-300"
+                                >
+                                  -
+                                </button>
+                                <span aria-live="polite" className="w-7 text-center text-sm font-semibold text-slate-900">
+                                  {quantity}
+                                </span>
+                                <button
+                                  type="button"
+                                  aria-label={`Increase tickets for ${event.name}`}
+                                  disabled={isSoldOut || isPast || isBusy || quantity >= event.seatsAvailable}
+                                  onClick={() => setQuantities((current) => ({
+                                    ...current,
+                                    [event._id]: Math.min(event.seatsAvailable, Number(current[event._id] || 1) + 1),
+                                  }))}
+                                  className="grid h-9 w-9 place-items-center rounded-lg text-lg font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-300"
+                                >
+                                  +
+                                </button>
+                              </div>
+                              <button
+                                type="button"
+                                disabled={isSoldOut || isPast || isBusy || quantity > event.seatsAvailable}
+                                onClick={() => bookEvent(event)}
+                                className="inline-flex h-11 min-w-24 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+                              >
+                                {isBusy ? 'Booking...' : isPast ? 'Started' : isSoldOut ? 'Sold out' : 'Book'}
+                              </button>
+                            </>
+                          ) : (
+                            <Link to="/login" className="inline-flex h-11 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200">
+                              Sign in to book
+                            </Link>
+                          )}
+                        </div>
                       </div>
-                    ) : (
-                      <Link to="/login" className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
-                        Sign in to book
-                      </Link>
+                    </div>
+
+                    {isAdmin && (
+                      <div className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-indigo-800">Manage event</p>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => openEditForm(event)}
+                              className="rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              disabled={adminBusyId === event._id}
+                              onClick={() => deleteEvent(event)}
+                              className="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                        <div className="mt-3 flex gap-2">
+                          <label className="sr-only" htmlFor={`add-seats-${event._id}`}>Number of seats to add for {event.name}</label>
+                          <input
+                            id={`add-seats-${event._id}`}
+                            type="number"
+                            min="1"
+                            step="1"
+                            value={seatCounts[event._id] ?? ''}
+                            onChange={(changeEvent) => setSeatCounts((current) => ({ ...current, [event._id]: changeEvent.target.value }))}
+                            placeholder="Seats to add"
+                            className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                          />
+                          <button
+                            type="button"
+                            disabled={adminBusyId === event._id}
+                            onClick={() => addSeats(event)}
+                            className="rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-300 disabled:opacity-50"
+                          >
+                            Add seats
+                          </button>
+                        </div>
+                      </div>
                     )}
                   </div>
-                  {isAdmin && (
-                    <div className="mt-5 border-t border-slate-100 pt-4">
-                      <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => openEditForm(event)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                          Update
-                        </button>
-                        <button type="button" disabled={adminBusyId === event._id} onClick={() => deleteEvent(event)} className="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-60">
-                          Delete
-                        </button>
-                      </div>
-                      <div className="mt-3 flex gap-2">
-                        <label className="sr-only" htmlFor={`add-seats-${event._id}`}>Seats to add</label>
-                        <input
-                          id={`add-seats-${event._id}`}
-                          type="number"
-                          min="1"
-                          step="1"
-                          value={seatCounts[event._id] ?? ''}
-                          onChange={(changeEvent) => setSeatCounts((current) => ({ ...current, [event._id]: changeEvent.target.value }))}
-                          placeholder="Seats to add"
-                          className="w-32 rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                        />
-                        <button type="button" disabled={adminBusyId === event._id} onClick={() => addSeats(event)} className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-60">
-                          Add seats
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </article>
+                </article>
               );
             })}
           </div>

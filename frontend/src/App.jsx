@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import AdminEventEditPage from './pages/AdminEventEditPage.jsx';
 import BookingsPage from './pages/BookingsPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
@@ -10,6 +11,12 @@ function ProtectedRoute({ children }) {
   return token ? children : <Navigate to="/login" replace />;
 }
 
+function AdminRoute({ children }) {
+  const { token, user } = useAuth();
+  if (!token) return <Navigate to="/login" replace />;
+  return user?.role === 'admin' ? children : <Navigate to="/" replace />;
+}
+
 function SiteLayout() {
   const { user, logout } = useAuth();
 
@@ -17,11 +24,11 @@ function SiteLayout() {
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link to="/" className="flex items-center gap-3" aria-label="Evently home">
+          <Link to="/" className="flex items-center gap-3" aria-label="Distract home">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">
               E
             </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">evently</span>
+            <span className="text-lg font-bold tracking-tight text-slate-900">Distract</span>
           </Link>
 
           <div className="flex items-center gap-5 text-sm font-medium">
@@ -68,6 +75,14 @@ function SiteLayout() {
           <Route path="/" element={<EventsPage />} />
           <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
           <Route path="/register" element={user ? <Navigate to="/" replace /> : <RegisterPage />} />
+          <Route
+            path="/admin/events/:eventId/edit"
+            element={
+              <AdminRoute>
+                <AdminEventEditPage />
+              </AdminRoute>
+            }
+          />
           <Route
             path="/bookings"
             element={
